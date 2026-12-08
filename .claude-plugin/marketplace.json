@@ -1,0 +1,34 @@
+{
+  "name": "dataturner",
+  "owner": {
+    "name": "DataTurner",
+    "email": "support@dataturner.io"
+  },
+  "metadata": {
+    "description": "DataTurner Hosted MCP plugin for Claude Code and Claude.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "dataturner",
+      "source": "./plugins/dataturner",
+      "description": "Connect Claude to DataTurner Hosted MCP via OAuth to query Business Data, author custom object drafts and relationships, build Record Apps, author and simulate workflows, and configure Embedded Tib themes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "DataTurner",
+        "url": "https://dataturner.io"
+      },
+      "homepage": "https://docs.dataturner.io/mcp/connect-claude",
+      "repository": "https://github.com/fredngg/dataturner-claude-plugin",
+      "license": "MIT",
+      "keywords": [
+        "dataturner",
+        "mcp",
+        "business-data",
+        "workflows",
+        "record-apps",
+        "oauth"
+      ]
+    }
+  ]
+}
