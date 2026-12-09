@@ -1,7 +1,7 @@
 {
   "name": "dataturner",
-  "version": "0.1.0",
-  "description": "Staging preview (labs.dataturner.io): connect Claude to DataTurner Hosted MCP via OAuth to query Business Data, author custom object drafts and relationships, build Record Apps, author and simulate workflows, and configure Embedded Tib themes.",
+  "version": "0.2.0",
+  "description": "Connect Claude to DataTurner staging (labs.dataturner.io) over browser OAuth. Query Business Data, author custom objects, workflows, and Record Apps as drafts, run read-only workflow simulations, and check Embedded Tib themes through 32 Hosted MCP tools.",
   "author": {
     "name": "DataTurner",
     "url": "https://dataturner.io"
