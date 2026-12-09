@@ -1,6 +1,8 @@
-# DataTurner Claude Plugin
+# DataTurner Claude Plugin (Staging Preview)
 
-Official Claude Code plugin marketplace and plugin bundle for **DataTurner Hosted MCP** (stateless Streamable HTTP + OAuth 2.1 PKCE).
+> **Environment notice:** This staging preview points `plugins/dataturner/.mcp.json` to the DataTurner staging MCP server (`https://dataturner-app-staging.up.railway.app/mcp`, OAuth issuer `https://labs.dataturner.io`). Switch `.mcp.json` to your production custom domain (e.g. `https://mcp.dataturner.io/mcp`) and set a dedicated `privacyPolicyUrl` before submitting to Anthropic's public directory.
+
+Claude Code plugin marketplace and plugin bundle for **DataTurner Hosted MCP** (stateless Streamable HTTP + OAuth 2.1 PKCE).
 
 ## 1. Approve Claude in DataTurner (workspace admin, one-time)
 

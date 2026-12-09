@@ -10,7 +10,7 @@ Follow a read-before-write loop for every DataTurner MCP workflow. Never guess o
 ## 1. Querying Business Data (`objects:read`)
 1. Call `discover_objects` (`{}`) to see readable core and custom objects.
 2. Call `describe_object` with `object_key` to inspect exact field keys, types, and supported filter operators.
-3. Call `query_objects` with a valid `operation`:
+3. Call `query_objects` (pass the key as `object`, not `object_key`) with a valid `operation`:
    - `lookup` or `list` (pass explicit `fields`)
    - `count` (total matching rows)
    - `measure` or `group` (pass `measures`; add `group_by` for `group`)
