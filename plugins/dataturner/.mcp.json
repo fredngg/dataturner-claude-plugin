@@ -2,7 +2,7 @@
   "mcpServers": {
     "dataturner": {
       "type": "http",
-      "url": "https://dataturner-app-staging.up.railway.app/mcp"
+      "url": "https://mcp.labs.dataturner.io/mcp"
     }
   }
 }

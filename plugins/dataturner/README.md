@@ -1,6 +1,6 @@
 # DataTurner Claude Plugin (Staging Preview)
 
-> **Environment notice:** This preview bundle currently points `.mcp.json` to the DataTurner **staging** MCP server (`https://dataturner-app-staging.up.railway.app/mcp`, OAuth issuer `https://labs.dataturner.io`). Before submitting to Anthropic's public directory (`claude.ai/directory/manage`), update `.mcp.json` to your production custom domain (e.g. `https://mcp.dataturner.io/mcp`) and set a dedicated `privacyPolicyUrl`.
+> **Environment notice:** This preview bundle currently points `.mcp.json` to the DataTurner **staging** MCP server (`https://mcp.labs.dataturner.io/mcp`, OAuth issuer `https://labs.dataturner.io`). Before submitting to Anthropic's public directory (`claude.ai/directory/manage`), update `.mcp.json` to your production custom domain (e.g. `https://mcp.dataturner.io/mcp`) and set a dedicated `privacyPolicyUrl`.
 
 Connect Claude Code to **DataTurner Hosted MCP** over stateless Streamable HTTP with browser-based OAuth 2.1 (PKCE + CIMD) — no API keys or secrets stored locally.
 
