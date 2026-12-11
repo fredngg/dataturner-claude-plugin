@@ -2,11 +2,7 @@
 
 Connect Claude to DataTurner so it can query your business data, author drafts, and inspect workflows. You sign in with your browser. There are no API keys to copy and no URLs to type in Claude Code.
 
-> **Environment notice: staging.** This plugin connects to the DataTurner **staging** environment.
-> - MCP server: `https://mcp.labs.dataturner.io/mcp`
-> - OAuth issuer and sign-in: `https://labs.dataturner.io`
->
-> Use a workspace on `labs.dataturner.io`. Production workspaces won't work with this build.
+This plugin connects to DataTurner production. Staging testers can install `dataturner-labs@dataturner` using the [Labs setup guide](../dataturner-labs/README.md).
 
 ## What you get
 
@@ -17,7 +13,7 @@ The tools you see depend on your workspace's access level and on the scopes you 
 
 ## Before you start: one-time workspace admin setup
 
-A workspace admin does this once on `https://labs.dataturner.io`, under **Admin → External AI (MCP)**:
+A workspace admin configures access under **Admin → External AI (MCP)** on `https://app.dataturner.io`.
 
 1. **Set the access level.** Choose `Read-only` or `Author (drafts & opt-in live)`. Author is needed for any draft or theme edits.
 2. **Approve the Claude client.** Add this URL to **Approved clients**:
@@ -46,13 +42,13 @@ Some author tools also need roles on your user: `workflow.edit` for workflow dra
 
 ### Option 2: Claude Code from a shared `.zip` or local folder
 
-1. Unzip the folder you were sent (for example to `./dataturner`), then start Claude Code with it:
+1. Unzip the marketplace bundle into `./dataturner-claude-plugin`, then start Claude Code with the production plugin directory:
    ```
-   claude --plugin-dir ./dataturner
+   claude --plugin-dir ./dataturner-claude-plugin/plugins/dataturner
    ```
    Or add the unzipped folder as a local marketplace from inside Claude Code:
    ```
-   /plugin marketplace add ./dataturner
+   /plugin marketplace add ./dataturner-claude-plugin
    /plugin install dataturner@dataturner
    ```
 2. Run `/mcp`, select **dataturner**, and choose to authenticate.
@@ -61,7 +57,7 @@ Some author tools also need roles on your user: `workflow.edit` for workflow dra
 ### Option 3: Claude.ai or Claude Desktop
 
 1. Open **Settings → Connectors → Add custom connector**.
-2. Enter the URL `https://mcp.labs.dataturner.io/mcp`. It uses OAuth, so leave any key or header fields empty.
+2. Enter the URL `https://mcp.dataturner.io/mcp`. It uses OAuth, so leave any key or header fields empty.
 3. Click **Connect** and **sign in on DataTurner** in the browser.
 
 The plugin's skill is for Claude Code only. In Claude.ai and Desktop you get the tools without the skill's guidance.

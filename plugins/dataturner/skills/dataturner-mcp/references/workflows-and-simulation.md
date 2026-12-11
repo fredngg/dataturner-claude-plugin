@@ -2,7 +2,7 @@
 
 ## Reading workflows (`workflows:read`)
 
-- `list_workflows`: `match` (name, `workflow_key`, or exact definition UUID), `limit` 1–50 (default 20), `cursor` from the prior response. A name returns up to three matches. A UUID matches exactly. Paging covers at most two pages (100 workflows at limit 50).
+- `list_workflows` accepts `match` (name, `workflow_key`, or exact definition UUID), `limit` (1–50, default 20), and `cursor`. A name returns up to three matches. A UUID matches exactly. For a paged list, pass each response's `next_cursor` as `cursor` until `next_cursor` is `null`. Paging continues up to the server's offset limit. The server trims pages automatically to fit the 16 KiB response budget, so a page can contain fewer rows than the requested `limit: 50`.
 - `get_workflow`: supply `workflow_key` **or** `definition_id` (UUID). Use it to inspect the current definition and manual-start form fields.
 
 ## Authoring drafts (`workflows:author`)

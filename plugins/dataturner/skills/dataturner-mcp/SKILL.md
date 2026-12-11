@@ -1,11 +1,11 @@
 ---
 name: dataturner-mcp
-description: Use when the user asks Claude to read, query, or author anything in DataTurner through the `dataturner` MCP server - Business Data objects and records, custom object drafts and fields, Business Data relationships, workflows and workflow drafts, workflow simulations, Record Apps, or Embedded Tib themes. Covers exact tool names, parameters, scopes, read-before-write rules, and refusal recovery.
+description: Use when the user asks Claude to read, query, or author anything through DataTurner Hosted MCP, including Business Data objects and records, custom object drafts and fields, Business Data relationships, workflows and workflow drafts, workflow simulations, Record Apps, or Embedded Tib themes. Covers exact tool names, parameters, scopes, read-before-write rules, and refusal recovery.
 ---
 
 # DataTurner Hosted MCP
 
-The `dataturner` server (`https://mcp.labs.dataturner.io/mcp`, staging) exposes 32 tools over stateless Streamable HTTP with OAuth 2.1. Tools you can call depend on the scopes your token was granted and on the workspace's settings in **Admin → External AI (MCP)**. If a tool is missing from the tool list, the scope or capability is off. It is not a bug.
+DataTurner Hosted MCP exposes 32 tools over stateless Streamable HTTP with OAuth 2.1. If multiple DataTurner servers are connected, use the one for the user's intended workspace. Available tools depend on the scopes granted to your token and the workspace settings in **Admin → External AI (MCP)**.
 
 ## Core discipline: read before write
 
@@ -47,6 +47,8 @@ Flow: `discover_objects` → `describe_object` → `query_objects`. For schema e
 | `preview_workflow_draft` | `workflows:author` | `workflow_key`, `definition` |
 | `save_workflow_draft` | `workflows:author` | `workflow_key`, `definition`, `expected_latest_definition_id` |
 | `simulate_workflow_draft` | `workflows:author` | `definition_id` |
+
+For `list_workflows`, request up to `limit: 50` and pass each `next_cursor` back as `cursor` until it is `null`. The server pages up to its offset limit and trims pages automatically to fit the 16 KiB response budget.
 
 `expected_latest_definition_id` is required. Pass the current latest `definition_id`, or `null` for a brand-new `workflow_key`. Authoring requires an explicit tenant-wide `workflow.edit` role.
 

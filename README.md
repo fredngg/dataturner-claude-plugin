@@ -1,35 +1,34 @@
-# DataTurner Claude Plugin (Staging Preview)
+# DataTurner Claude Code Marketplace
 
-> **Environment notice:** This staging preview points `plugins/dataturner/.mcp.json` to the DataTurner staging MCP server (`https://mcp.labs.dataturner.io/mcp`, OAuth issuer `https://labs.dataturner.io`). Switch `.mcp.json` to your production custom domain (e.g. `https://mcp.dataturner.io/mcp`) and set a dedicated `privacyPolicyUrl` before submitting to Anthropic's public directory.
+Connect Claude to DataTurner Hosted MCP to query Business Data, author drafts, and inspect workflows. Use the production plugin for customer workspaces and the Labs plugin for staging workspaces.
 
-Claude Code plugin marketplace and plugin bundle for **DataTurner Hosted MCP** (stateless Streamable HTTP + OAuth 2.1 PKCE).
+## Production setup
 
-## 1. Approve Claude in DataTurner (workspace admin, one-time)
+At `https://app.dataturner.io`, a workspace admin opens **Admin → External AI (MCP)**, sets **Access** to **Read-only** or **Author (drafts & opt-in live)**, and adds `https://claude.ai/oauth/claude-code-client-metadata` to **Approved clients**.
 
-In **Admin → External AI (MCP)**:
-1. Set **Access** to **Read-only** or **Author (drafts & opt-in live)**.
-2. Add the OAuth client to **Approved clients**:
-   - **Claude Code (CIMD):** `https://claude.ai/oauth/claude-code-client-metadata`
-   - **Claude.ai / Claude Desktop:** your approved Claude remote connector `client_id` / CIMD URL
-
-## 2. Install in Claude Code (no URL typing)
+In Claude Code, run:
 
 ```text
 /plugin marketplace add fredngg/dataturner-claude-plugin
 /plugin install dataturner@dataturner
 ```
 
-Then run `/mcp`, select `dataturner`, and sign in on DataTurner in your browser.
+Run `/mcp`, select **dataturner**, and sign in to DataTurner in your browser. The plugin connects to `https://mcp.dataturner.io/mcp`.
 
-## 3. Connect in Claude.ai & Claude Desktop
+For Claude.ai or Claude Desktop, open **Settings → Connectors → Add custom connector**, enter `https://mcp.dataturner.io/mcp`, and connect using OAuth. A workspace admin must approve the remote connector's OAuth client ID or client metadata URL. [Production setup and troubleshooting](plugins/dataturner/README.md)
 
-- **Before directory publication:** Open **Settings → Connectors → Add custom connector**, enter your DataTurner MCP URL (including `/mcp`), choose **OAuth**, and click **Connect**.
-- **For one-click public install on `claude.ai` + Claude Desktop + Claude Code:** Submit the production MCP URL (e.g. `https://mcp.dataturner.io/mcp`) and this plugin bundle via [claude.ai/directory/manage](https://claude.ai/directory/manage).
+## Labs setup for staging testers
 
-## Switching from Staging to a Custom Domain / Production
+At `https://labs.dataturner.io`, a staging workspace admin configures access and approves the Claude Code client under **Admin → External AI (MCP)**. After adding the marketplace, install the Labs plugin:
 
-Update the single `url` field in [`plugins/dataturner/.mcp.json`](plugins/dataturner/.mcp.json) once your custom domain CNAME (for example `https://mcp.labs.dataturner.io/mcp` or `https://mcp.dataturner.io/mcp`) is live and `MCP_RESOURCE_URL` is updated on both DataTurner API and Web services.
+```text
+/plugin install dataturner-labs@dataturner
+```
+
+Run `/mcp`, select **dataturner-labs**, and sign in to Labs in your browser. The plugin connects to `https://mcp.labs.dataturner.io/mcp`. [Labs setup guide](plugins/dataturner-labs/README.md)
+
+You can install either plugin on its own or install both. Claude Code gives the bundled skills distinct names, `/dataturner:dataturner-mcp` and `/dataturner-labs:dataturner-mcp`.
 
 ## Documentation
 
-https://docs.dataturner.io/mcp/connect-claude
+[Connect Claude to DataTurner](https://docs.dataturner.io/mcp/connect-claude)

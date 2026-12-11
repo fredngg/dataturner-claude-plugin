@@ -1,0 +1,22 @@
+{
+  "name": "dataturner-labs",
+  "version": "0.3.0",
+  "description": "Connect Claude to DataTurner Labs, the staging preview at labs.dataturner.io, over browser OAuth through mcp.labs.dataturner.io. Query Business Data, author custom objects, workflows, and Record Apps as drafts, run read-only workflow simulations, and check Embedded Tib themes.",
+  "author": {
+    "name": "DataTurner",
+    "url": "https://dataturner.io"
+  },
+  "homepage": "https://docs.dataturner.io/mcp/connect-claude",
+  "privacyPolicyUrl": "https://docs.dataturner.io/security/egress-and-governance",
+  "repository": "https://github.com/fredngg/dataturner-claude-plugin",
+  "icon": "./.claude-plugin/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "dataturner",
+    "mcp",
+    "business-data",
+    "workflows",
+    "record-apps",
+    "oauth"
+  ]
+}

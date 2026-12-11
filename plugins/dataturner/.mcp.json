@@ -2,7 +2,7 @@
   "mcpServers": {
     "dataturner": {
       "type": "http",
-      "url": "https://mcp.labs.dataturner.io/mcp"
+      "url": "https://mcp.dataturner.io/mcp"
     }
   }
 }
