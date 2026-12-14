@@ -27,7 +27,7 @@ At `https://labs.dataturner.io`, a staging workspace admin configures access and
 
 Run `/mcp`, select **dataturner-labs**, and sign in to Labs in your browser. The plugin connects to `https://mcp.labs.dataturner.io/mcp`. [Labs setup guide](plugins/dataturner-labs/README.md)
 
-You can install either plugin on its own or install both. Claude Code gives the bundled skills distinct names, `/dataturner:dataturner-mcp` and `/dataturner-labs:dataturner-mcp`.
+You can install either plugin on its own or install both. Claude Code gives the bundled skills distinct names (`/dataturner:dataturner-mcp`, `/dataturner:live-artifacts`, `/dataturner-labs:dataturner-mcp`, `/dataturner-labs:live-artifacts`).
 
 ## Documentation
 

@@ -6,8 +6,9 @@ This plugin connects to DataTurner production. Staging testers can install `data
 
 ## What you get
 
-- **32 DataTurner tools** across Business Data, workflows, workflow simulation, Record Apps, and Embedded Tib.
+- **39 DataTurner tools** across Business Data, workflows (including opt-in publish/activate), workflow simulation, Record Apps, opt-in Live Artifacts, and Embedded Tib.
 - A **`dataturner-mcp` skill** that teaches Claude the exact tool parameters, the read-before-write rules (no invented IDs or versions, confirmation before destructive deletes), and how to recover from refusals.
+- A **`live-artifacts` skill** that enforces loading the live server authoring guide (`get_live_artifact_authoring_guide`), discovering Atlas fields/workflows before writing manifests, keeping customer records out of shared HTML, and returning a DataTurner Console link for human review and publication.
 
 The tools you see depend on your workspace's access level and on the scopes you approve at sign-in.
 
@@ -23,6 +24,8 @@ A workspace admin configures access under **Admin → External AI (MCP)** on `ht
 
 Optional switches (all start **off**):
 - **Manage Business Data relationships**: list, create, and delete live relationships.
+- **Draft Live Artifacts** (`apps:author`): create, read, edit, and preview interactive Live Artifact drafts on Record Apps. Shared publication stays in DataTurner Console.
+- **Publish and activate workflows** (`workflows:publish`): publish workflow drafts and activate or deactivate workflows live.
 - Under **Live data**: **Run workflow simulations** and **Workflow simulation record details**. Reconnect Claude after you turn these on.
 - **Embedded Tib** (`embed:read` / `embed:author`): theme checks and edits. These need tenant-wide `iam.manage`.
 

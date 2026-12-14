@@ -1,11 +1,11 @@
 ---
 name: dataturner-mcp
-description: Use when the user asks Claude to read, query, or author anything through DataTurner Hosted MCP, including Business Data objects and records, custom object drafts and fields, Business Data relationships, workflows and workflow drafts, workflow simulations, Record Apps, or Embedded Tib themes. Covers exact tool names, parameters, scopes, read-before-write rules, and refusal recovery.
+description: Use when the user asks Claude to read, query, or author anything through DataTurner Hosted MCP, including Business Data objects and records, custom object drafts and fields, Business Data relationships, workflows (drafts, publish, activate, and simulations), Record Apps, Live Artifacts, or Embedded Tib themes. Covers exact tool names, parameters, scopes, read-before-write rules, and refusal recovery.
 ---
 
 # DataTurner Hosted MCP
 
-DataTurner Hosted MCP exposes 32 tools over stateless Streamable HTTP with OAuth 2.1. If multiple DataTurner servers are connected, use the one for the user's intended workspace. Available tools depend on the scopes granted to your token and the workspace settings in **Admin → External AI (MCP)**.
+DataTurner Hosted MCP exposes 39 tools over stateless Streamable HTTP with OAuth 2.1. If multiple DataTurner servers are connected, use the one for the user's intended workspace. Available tools depend on the scopes granted to your token and the workspace settings in **Admin → External AI (MCP)**.
 
 ## Core discipline: read before write
 
@@ -47,6 +47,8 @@ Flow: `discover_objects` → `describe_object` → `query_objects`. For schema e
 | `preview_workflow_draft` | `workflows:author` | `workflow_key`, `definition` |
 | `save_workflow_draft` | `workflows:author` | `workflow_key`, `definition`, `expected_latest_definition_id` |
 | `simulate_workflow_draft` | `workflows:author` | `definition_id` |
+| `publish_workflow_draft` | `workflows:publish` | `workflow_key`, `expected_definition_id` |
+| `activate_workflow` | `workflows:publish` | `workflow_key`, `expected_definition_id`, `active` |
 
 For `list_workflows`, request up to `limit: 50` and pass each `next_cursor` back as `cursor` until it is `null`. The server pages up to its offset limit and trims pages automatically to fit the 16 KiB response budget.
 
@@ -72,9 +74,20 @@ Generate one UUID `decision_key` per intended start and reuse it on every retry.
 | `validate_record_app` | `apps:author` | `object_key`, `spec` |
 | `save_record_app_draft` | `apps:author` | `object_key`, `spec`, `draft_version` |
 
-`draft_version` comes from `get_record_app_draft`. Use `0` for the first draft. Record App draft tools need tenant-wide `schema.edit`.
+`draft_version` comes from `get_record_app_draft`. Use `0` for the first draft. Record App draft tools need tenant-wide `schema.edit`. Never pass `"artifact"` inside `validate_record_app` or `save_record_app_draft`; layout saves preserve any existing Live Artifact automatically.
 
-### 5. Embedded Tib
+### 5. Live Artifacts (opt-in draft authoring; Console-only publication)
+| Tool | Scope | Key params |
+|---|---|---|
+| `get_live_artifact_authoring_guide` | `apps:author` | none |
+| `get_live_artifact` | `apps:author` | `object_key`, `include_html` |
+| `create_live_artifact_draft` | `apps:author` | `object_key`, `draft_version`, `title`, `html`, `manifest` |
+| `edit_live_artifact_draft` | `apps:author` | `object_key`, `draft_version`, `base_sha256`, `html` or `edits`, `title`, `manifest` |
+| `preview_live_artifact_draft` | `apps:author` | `object_key`, `record_id` |
+
+Requires **Draft Live Artifacts** enabled in **Admin → External AI (MCP)** and tenant-wide `schema.edit`. Always load the bundled **`live-artifacts` skill** and call `get_live_artifact_authoring_guide` first. Publication stays in DataTurner Console.
+
+### 6. Embedded Tib
 | Tool | Scope | Key params |
 |---|---|---|
 | `list_embed_installations` | `embed:read` | none |
@@ -95,6 +108,7 @@ A refused call returns `isError: true` with `structuredContent` `{"status": "ref
 | `mcp_capability_disabled` | An admin must turn the capability on (for example relationships, simulation, embed). For `workflows:simulate`, reconnect after enabling. |
 | `mcp_level_insufficient` / `mcp_disabled` | An admin must raise the access level or enable MCP. Don't retry. |
 | `permission_denied` | The user lacks the role (for example `workflow.edit`, `schema.edit`, `iam.manage`). Report it. Don't retry. |
+| `outlet_scope_unsupported` | The user has `schema.edit` only at an outlet scope; Live Artifact drafting requires tenant-wide `schema.edit`. Report it. Don't retry. |
 | `stale_version` | Re-read with `get_record_app_draft` or `list_embed_installations`, re-apply the change, and save with the fresh version. |
 | `conflict` | State changed. Re-read (`get_business_object_draft`, `get_workflow`, etc.) and rebuild the request from fresh values. |
 | `validation_failed` | Read `problems` (Record Apps) or `detail` (Business Data, workflows). Fix the payload and re-validate before you save. |
