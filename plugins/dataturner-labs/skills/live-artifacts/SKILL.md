@@ -31,7 +31,7 @@ The server's authoring guide uses Tib tool names. Use these exact MCP equivalent
 3. **Never embed customer data in shared source.**
    - Author against field keys and synthetic placeholders only. Live records are fetched at runtime through `window.dataturner.callTool(...)` (`get_record`, `get_related_records`, `search_reference`, `validate_record`, `compute_bom`, `cost_components`).
    - Do not put customer names, real row IDs, prices, or sample query output in `title`, `html`, comments, or `manifest`.
-   - You may run `query_objects` with `limit: 1` **solely** to pick one readable `record_id` for the Console preview URL in step 6.
+   - You do **not** need a `record_id` to build a clickable preview link — `/console/artifacts/preview?object_key=<key>&draft=1` opens the editor's first readable record automatically.
 4. **Create or edit the draft cleanly.**
    - **New artifact:** Call `create_live_artifact_draft` with `object_key`, `draft_version` (from `get_record_app_draft`), `title`, `html` (≤ 100,000 UTF-8 bytes), and `manifest`.
    - **Update existing artifact:** Call `edit_live_artifact_draft` with `object_key`, `draft_version`, and `base_sha256` (from `get_live_artifact` or the previous save), plus:
@@ -44,6 +44,6 @@ The server's authoring guide uses Tib tool names. Use these exact MCP equivalent
    - `stale_version` or `conflict`: Reload with `get_live_artifact` (or `get_record_app_draft`), re-apply your changes, and retry with the fresh `draft_version` and `base_sha256`.
    - HTTP `413`: Keep the full JSON-RPC request under 256 KiB (and raw HTML ≤ 100,000 UTF-8 bytes).
 6. **Validate, preview, and hand off for human publication.**
-   - Call `preview_live_artifact_draft` with `object_key` and (when available) a readable `record_id`.
-   - Present the returned `preview_url` (or `preview_url_template` if no record exists yet) and summarise what changed in the UI and `manifest`.
+   - Call `preview_live_artifact_draft` with `object_key` (omit `record_id` unless the user gave you a specific record UUID).
+   - Present the returned clickable `preview_url` (for example `https://.../console/artifacts/preview?object_key=<key>&draft=1`) and summarise what changed in the UI and `manifest`.
    - **Never claim the artifact is published.** Tell the user to open the link in DataTurner Console, test the interactive preview against live data, check the review box, and click **Publish artifact**. If `has_unpublished_page_changes` is `true`, mention that unpublished Record App layout edits exist on the same draft.

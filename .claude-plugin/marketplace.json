@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "DataTurner Hosted MCP plugins for Claude Code, with production access for customers and a Labs staging preview for testers.",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "dataturner",
       "source": "./plugins/dataturner",
       "description": "Production (app.dataturner.io): connect Claude to DataTurner Hosted MCP via OAuth to query Business Data, author custom object drafts and relationships, build Record Apps and opt-in Live Artifacts, author/publish/simulate workflows, and configure Embedded Tib themes.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "DataTurner",
         "url": "https://dataturner.io"
@@ -34,7 +34,7 @@
       "name": "dataturner-labs",
       "source": "./plugins/dataturner-labs",
       "description": "Staging preview (labs.dataturner.io): test DataTurner Hosted MCP via OAuth with a Labs workspace, including opt-in Live Artifact draft authoring.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "DataTurner",
         "url": "https://dataturner.io"
