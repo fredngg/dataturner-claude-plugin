@@ -33,11 +33,11 @@ The server's authoring guide uses Tib tool names. Use these exact MCP equivalent
    - Do not put customer names, real row IDs, prices, or sample query output in `title`, `html`, comments, or `manifest`.
    - You do **not** need a `record_id` to build a clickable preview link — `/console/artifacts/preview?object_key=<key>&draft=1` opens the editor's first readable record automatically.
 4. **Create or edit the draft cleanly.**
-   - **New artifact:** Call `create_live_artifact_draft` with `object_key`, `draft_version` (from `get_record_app_draft`), `title`, `html` (≤ 100,000 UTF-8 bytes), and `manifest`.
+   - **New artifact:** Call `create_live_artifact_draft` with `object_key`, `draft_version` (from `get_record_app_draft`), `title`, `html` (≤ 100,000 UTF-8 bytes), and `manifest`. For multi-tab apps, separate each tab with explicit `<!-- TAB: <name> -->` markers and modular per-tab render functions (e.g. `renderTab2()`) so future edits stay surgical.
    - **Update existing artifact:** Call `edit_live_artifact_draft` with `object_key`, `draft_version`, and `base_sha256` (from `get_live_artifact` or the previous save), plus:
-     - `edits` (1–20 ordered `{find, replace}` pairs, each matching exactly once) for targeted changes, **OR**
-     - `html` for a complete HTML rewrite. Never pass both `edits` and `html` in the same call.
-     - Optional `title` and/or complete replacement `manifest` (omit `manifest` when bindings are unchanged).
+     - **Prefer `edits`** (1–20 ordered `{find, replace}` pairs, each matching exactly once) for incremental refinements so untouched tabs stay intact, **OR**
+     - `html` only for a full redesign. Never pass both `edits` and `html` in the same call.
+     - Optional `title` and/or complete replacement `manifest` in the same atomic call when a tab gains new fields, `related_reads`, or `workflows` (omit `manifest` when bindings are unchanged).
    - Never pass `"artifact"` inside `save_record_app_draft` or `validate_record_app` — layout tools refuse it and preserve any existing artifact automatically.
 5. **Fix validation and concurrency refusals cleanly.**
    - `validation_failed`: Read every item in `problems` (`path` + `message`), fix the HTML/JS rule or manifest binding, and retry against the unchanged `draft_version` and `base_sha256`.
